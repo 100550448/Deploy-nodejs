@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Users</title>
+</head>
+<body>
+  
+   <div class="container">
+    <h1>users </h1>
+    <% data.forEach((user) =>{ %>
+        
+
+    <div class="userbox">
+            <p class="name"><%= user.name %></p>
+            <p class="email"><%= user.email %></p>
+          
+            <form action="/updateuser/<%= user.id %>" method="POST">
+                <input type="text" name="name" value="<%= user.name %>">
+                <input type="text" name="email" value="<%= user.email %>">
+                <button type="submit">Update</button>
+                
+            </form>
+    
+            <!-- DELETE BUTTON -->
+            <form action="/deleteuser/<%= user.id %>" method="POST">
+                <button type="submit" style="background:red; color:white;">Delete</button>
+            </form>
+        </div>  
+        <% }) %>
+    
+   </div>
+</body>
+</html>
